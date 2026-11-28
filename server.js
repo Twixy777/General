@@ -110,19 +110,21 @@ app.post('/games', (req, res) => {
 // 4. PATCH /games/:id - Częściowa aktualizacja gry
 app.patch('/games/:id', (req, res) => {
     const gameId = parseInt(req.params.id);
+    const games = loadGamesData()
     const gameIndex = games.findIndex(g => g.id === gameId);
 
     if (gameIndex === -1) {
         return res.status(404).json({ message: "Gra o podanym ID nie istnieje." });
     }
 
-    // Aktualizujemy tylko te pola, które zostały przesłane w req.body
+    // Aktualizujemy 
     const updatedGame = { ...games[gameIndex], ...req.body };
     
     // Zabezpieczenie przed zmianą ID przez użytkownika
     updatedGame.id = gameId; 
 
     games[gameIndex] = updatedGame;
+    saveGamesData(games)
     res.status(200).json(updatedGame);
 });
 
