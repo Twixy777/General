@@ -128,6 +128,21 @@ app.patch('/games/:id', (req, res) => {
     res.status(200).json(updatedGame);
 });
 
+app.delete('/games/:id', (req, res) => {
+    const gameId = parseInt(req.params.id);
+    const games = loadGamesData()
+    const gameIndex = games.findIndex(g => g.id === gameId);
+
+    if (gameIndex === -1) {
+        return res.status(404).json({ message: "Gra o podanym ID nie istnieje." });
+    }
+
+    // Aktualizujemy 
+    games.splice(gameId, 1) 
+    saveGamesData(games)
+    res.status(200).json(updatedGame);
+});
+
 // Uruchomienie serwera
 app.listen(PORT, () => {
     console.log(`Serwer uruchomiony na porcie http://localhost:${PORT}`);
